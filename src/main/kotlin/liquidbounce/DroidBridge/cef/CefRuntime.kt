@@ -47,7 +47,7 @@ internal object CefRuntime {
         check(code == McefNative.OK) {
             "CEF 桥初始化失败（$code）：${McefNative.getLastError() ?: "未知错误"}。" +
                 "请安装 MCEF Engine Plugin 0.19.0（MCEF 2.4.0，IPC 协议 2），" +
-                "插件会自动启动承载进程（$endpoint）；" +
+                "并先打开一次该插件以启动承载进程（$endpoint）；" +
                 "mod 与插件版本必须一致，否则握手会被拒绝。"
         }
 

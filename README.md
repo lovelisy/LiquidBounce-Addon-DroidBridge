@@ -56,12 +56,17 @@ CI builds the jar on `main` and publishes it to the `snapshot` release.
 
 1. Install `McefEnginePlugin-0.19.0.apk` from the
    [official release](https://github.com/RainClay/Mcef-Android/releases/tag/v2.4.0-android). It provides `libcef.so`
-   and `libmcef.so`, and its host service starts automatically once the launcher loads the plugin.
-2. Put the jar into the `mods` folder of the client.
-3. Start the game. `droidbridge-cef` is the only selectable browser backend.
+   and `libmcef.so`.
+2. **Open the plugin once.** The launcher only reads the plugin's library path through `PackageManager`; it never
+   creates the plugin process, so the auto-start in `Application.onCreate` does not run until you open the plugin's
+   settings screen (or press "Start host" there). Once started, the host runs as a foreground service.
+3. In the plugin settings, set the canvas quality to `AUTO` (the default is `HD`).
+4. Put the jar into the `mods` folder of the client.
+5. Start the game. `droidbridge-cef` is the only selectable browser backend.
 
-> The former `app` branch, which built a private host APK, has been removed. The official plugin replaces it, so there
-> is no separate host build or manual "start host" step anymore.
+> This add-on does not start the host itself: `CefriumHostService` is declared `exported="false"`, so it cannot be
+> started from another app. If the host is not running, `initialize` fails to connect and the game tells you to open
+> the plugin.
 
 ## Credits and licenses
 

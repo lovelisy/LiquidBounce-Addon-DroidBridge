@@ -23,7 +23,7 @@ class CefBrowserBackend : BrowserBackend {
         }.onFailure {
             ErrorHandler.fatal(
                 error = it,
-                additionalMessage = "Starting the CEF browser. Install MCEF Engine Plugin 0.19.0 (MCEF 2.4.0) or newer; it starts the host service automatically."
+                additionalMessage = "Starting the CEF browser. Install MCEF Engine Plugin 0.19.0 (MCEF 2.4.0) or newer and open it once to start the host service."
             )
         }
         whenAvailable()
