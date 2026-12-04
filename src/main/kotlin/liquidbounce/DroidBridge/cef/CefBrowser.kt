@@ -96,15 +96,17 @@ class CefBrowser internal constructor(
     }
 
     override fun goForward() {
+        // MCEF 2.4.0's IPC protocol has no forward command, so the host treats this
+        // as a no-op. Skip the Loading state; otherwise the UI would stay stuck on the
+        // spinner because no new frame arrives to move the state to Success.
         if (!closed) {
-            state = BrowserState.Loading
             McefNative.goForward(handle)
         }
     }
 
     override fun goBack() {
+        // Same as goForward: back navigation is not implemented by the host in MCEF 2.4.0.
         if (!closed) {
-            state = BrowserState.Loading
             McefNative.goBack(handle)
         }
     }

@@ -43,7 +43,7 @@ jobs:
 
           NOTES="Automatic build of \`${GITHUB_SHA::7}\` from \`main\`.
 
-          CEF backend only; rendering and frame IPC come from MCEF Engine Plugin 0.18.1."
+          CEF backend only; rendering and frame IPC come from MCEF Engine Plugin 0.19.0 (MCEF 2.4.0)."
 
           gh release delete snapshot --cleanup-tag --yes || true
           gh release create snapshot "$JAR" \
