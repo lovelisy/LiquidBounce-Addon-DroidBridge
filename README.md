@@ -8,7 +8,7 @@ builds the add-on jar; the host APK is not built or bundled here.
 
 | Host APK | Source |
 |---|---|
-| `McefEnginePlugin-0.19.0.apk` | [MCEF for Android 2.4.0](https://github.com/RainClay/Mcef-Android/releases/tag/v2.4.0-android) |
+| `McefEnginePlugin-*.apk` | [MCEF for Android releases](https://github.com/RainClay/Mcef-Android/releases) |
 
 ## Requirements
 
@@ -18,7 +18,7 @@ builds the add-on jar; the host APK is not built or bundled here.
 | Launcher | Zalith Launcher 2 |
 | Game | Minecraft 26.3, Fabric 0.20.0 or newer |
 | Client | LiquidBounce `nextgen` |
-| Host | [MCEF Engine Plugin 0.19.0](https://github.com/RainClay/Mcef-Android/releases/tag/v2.4.0-android) (MCEF 2.4.0, IPC protocol 2) |
+| Host | [MCEF Engine Plugin](https://github.com/RainClay/Mcef-Android/releases) (latest release, IPC protocol 2) |
 
 ## How it fits together
 
@@ -54,8 +54,8 @@ CI builds the jar on `main` and publishes it to the `snapshot` release.
 
 ## Installing
 
-1. Install `McefEnginePlugin-0.19.0.apk` from the
-   [official release](https://github.com/RainClay/Mcef-Android/releases/tag/v2.4.0-android). It provides `libcef.so`
+1. Install the latest `McefEnginePlugin-*.apk` from the
+   [official releases](https://github.com/RainClay/Mcef-Android/releases). It provides `libcef.so`
    and `libmcef.so`.
 2. **Open the plugin once.** The launcher only reads the plugin's library path through `PackageManager`; it never
    creates the plugin process, so the auto-start in `Application.onCreate` does not run until you open the plugin's
@@ -75,7 +75,7 @@ This project is licensed under GPL-3.0 (see `LICENSE`).
 | Component | License | Source |
 |---|---|---|
 | LiquidBounce | GPL-3.0 | https://github.com/CCBlueX/LiquidBounce |
-| MCEF Engine Plugin (host APK, IPC protocol 2) | GPL-3.0 | [RainClay/Mcef-Android](https://github.com/RainClay/Mcef-Android) · [v2.4.0-android](https://github.com/RainClay/Mcef-Android/releases/tag/v2.4.0-android) |
+| MCEF Engine Plugin (host APK, IPC protocol 2) | GPL-3.0 | [RainClay/Mcef-Android](https://github.com/RainClay/Mcef-Android) · [releases](https://github.com/RainClay/Mcef-Android/releases) |
 | MCEF-Android JNI bindings (`McefNative`, `GlfwToAndroidKey`) | GPL-3.0-or-later, Copyright (C) 2026 Rain_Clay and contributors | https://github.com/RainClay/Mcef-Android |
 | `libmcef.so` | GPL-3.0-or-later, from the MCEF Engine Plugin | https://github.com/RainClay/Mcef-Android |
 | Cefrium (host runtime) | LGPL-3.0-or-later | https://codeberg.org/cefrium/cef-android |
