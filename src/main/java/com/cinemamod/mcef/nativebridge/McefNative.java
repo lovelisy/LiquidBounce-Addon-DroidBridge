@@ -49,23 +49,30 @@ public final class McefNative {
     public static final int INPUT_CHAR = 6;
 
     private static volatile String loadedFrom = null;
-    private static volatile boolean loaded = false;
 
     /**
-     * Loads the library once. A null or empty path uses System.loadLibrary.
+     * Loads the library this add-on ships.
+     *
+     * <p>The official {@code liquidbounce-cef} add-on defines a class with the same
+     * fully-qualified name and may load its own {@code libmcef.so} first, marking
+     * {@code loadedFrom} as set. If we short-circuit on that, JNI keeps the other
+     * build's native methods, whose signatures can differ from ours (e.g.
+     * {@code createBrowser}) and cause {@link UnsatisfiedLinkError}. Loading from
+     * our own unique path re-runs {@code JNI_OnLoad} and RegisterNatives, which
+     * rebinds every method below to the library bundled in this jar.
      */
     public static synchronized void load(String absolutePath) {
-        if (loaded) {
+        if (absolutePath == null || absolutePath.isEmpty()) {
+            if (loadedFrom == null) {
+                System.loadLibrary("mcef");
+                loadedFrom = "java.library.path";
+            }
             return;
         }
-        if (absolutePath == null || absolutePath.isEmpty()) {
-            System.loadLibrary("mcef");
-            loadedFrom = "java.library.path";
-        } else {
+        if (!absolutePath.equals(loadedFrom)) {
             System.load(absolutePath);
             loadedFrom = absolutePath;
         }
-        loaded = true;
     }
 
     public static String getLoadedFrom() {

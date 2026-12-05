@@ -11,6 +11,9 @@ internal object CefRuntime {
     private val logger = LogManager.getLogger("LiquidBounce/DroidBridge/CEF")
     private val folder = ConfigSystem.rootFolder.resolve("droidbridge").resolve("cef")
     private val resource = "/natives/android-arm64/libmcef.so"
+    // A distinct on-disk name keeps the JVM from treating this as the same native
+    // library already loaded by the official liquidbounce-cef add-on.
+    private val libraryName = "libmcef-droidbridge.so"
     private val endpoint = System.getProperty("droidbridge.cef.endpoint", "127.0.0.1:39090")
 
     var isInitialized = false
@@ -26,10 +29,16 @@ internal object CefRuntime {
 
         val library = extract()
         try {
-            McefNative.load(library.absolutePath)
+            // Load the build bundled in this jar directly, under a unique on-disk
+            // name. The official liquidbounce-cef add-on may already have loaded
+            // a different libmcef.so and registered its methods against the same
+            // McefNative class; running our JNI_OnLoad here re-registers every
+            // native method against our signatures (fixing e.g. createBrowser).
+            System.load(library.absolutePath)
+            logger.info("Loaded MCEF native library from {}", library.absolutePath)
         } catch (error: UnsatisfiedLinkError) {
             throw IllegalStateException(
-                "无法加载 libmcef.so（${library.absolutePath}）。" +
+                "无法加载 MCEF native 库（${library.absolutePath}）。" +
                     "它依赖 libc++_shared.so，启动器需要已经加载过该库。" +
                     "原因：${error.message}",
                 error
@@ -69,10 +78,10 @@ internal object CefRuntime {
             ?: error("DroidBridge 里没有 $resource")
         val hash = MessageDigest.getInstance("SHA-256").digest(bytes)
             .joinToString("") { "%02x".format(it) }
-        val file = loadableFolder().resolve(hash.take(16)).resolve("libmcef.so")
+        val file = loadableFolder().resolve(hash.take(16)).resolve(libraryName)
         if (!file.isFile || file.length() != bytes.size.toLong()) {
             file.parentFile.mkdirs()
-            val temporary = File(file.parentFile, "libmcef.so.tmp")
+            val temporary = File(file.parentFile, "$libraryName.tmp")
             temporary.writeBytes(bytes)
             temporary.renameTo(file)
         }
